@@ -1,0 +1,15 @@
+config:
+  target: http://localhost:5000
+  phases:
+    - duration: 20
+      arrivalRate: 20  # 降低到20rps
+  defaults:
+    headers:
+      Content-Type: application/json
+scenarios:
+  - flow:
+      - post:
+          url: /api/tasks
+          json:
+            title: Test Task
+            description: Test Description
